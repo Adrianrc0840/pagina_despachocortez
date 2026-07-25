@@ -98,12 +98,14 @@
       transition: background 0.2s, color 0.2s;
     }
     .nav-links .nav-btn:hover { background: var(--sand); color: var(--navy); }
-    .nav-brand {
-      transition: opacity 0.15s ease-out;
-    }
-    .nav--top .nav-brand {
-      opacity: 0;
-      pointer-events: none;
+    @media (max-width: 768px) {
+      .nav-brand {
+        transition: opacity 0.15s ease-out;
+      }
+      .nav--top .nav-brand {
+        opacity: 0;
+        pointer-events: none;
+      }
     }
 
     /* ===== HERO ===== */
