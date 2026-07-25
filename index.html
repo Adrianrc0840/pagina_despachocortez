@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Despacho Cortez — Asesoría Jurídica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== TOKENS ===== */
+    :root {
+      --bg:         #f7f4ed;
+      --bg-alt:     #efe5d9;
+      --sand:       #bda597;
+      --brown:      #6a5247;
+      --navy:       #0c2041;
+      --text:       #1a1008;
+      --muted:      #5c4e44;
+
+      --f-display:   'Cormorant Garamond', Georgia, serif;
+      --f-condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --f-body:      'DM Sans', system-ui, sans-serif;
+
+      --max-w: 1160px;
+      --nav-h: 76px;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: var(--f-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      font-size: 15px;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--nav-h);
+      background: var(--navy);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      padding: 0 2.5rem;
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .nav-brand img {
+      height: 40px;
+      width: auto;
+    }
+    .nav-brand-name {
+      font-family: var(--f-condensed);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sand); }
+    .nav-links .nav-btn {
+      border: 1px solid var(--sand);
+      color: var(--sand);
+      padding: 0.5rem 1.4rem;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links .nav-btn:hover { background: var(--sand); color: var(--navy); }
+    .nav-brand {
+      transition: opacity 0.15s ease-out;
+    }
+    .nav--top .nav-brand {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ===== HERO ===== */
+    #inicio {
+      background: var(--navy);
+      height: 100vh;
+      padding-top: var(--nav-h);
+      padding-bottom: 0;
+      display: flex;
+    }
+    .hero-inner {
+      flex: 1;
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 38% 62%;
+    }
+
+    /* Left — emblema, borde derecho sutil */
+    .hero-emblem {
+      border-right: 1px solid rgba(189,165,151,0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0;
+      padding: 9vh 3rem 3rem;
+    }
+    .hero-logo-img {
+      width: clamp(220px, 26vw, 360px);
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 1.25rem;
+    }
+    .hero-firm {
+      font-family: var(--f-condensed);
+      font-size: clamp(1rem, 1.3vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.75rem;
+    }
+    .hero-emblem-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      width: clamp(200px, 20vw, 300px);
+    }
+    .hero-emblem-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(189,165,151,0.3);
+    }
+    .hero-emblem-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--sand);
+      flex-shrink: 0;
+    }
+    .hero-emblem-areas {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-area {
+      font-size: clamp(0.75rem, 0.9vw, 0.95rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.32);
+    }
+
+    /* Right — texto principal */
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 9vh 0 3rem 4rem;
+    }
+    .hero-eyebrow {
+      font-size: clamp(0.7rem, 0.8vw, 0.85rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 1.75rem;
+    }
+    .hero-title {
+      font-family: var(--f-display);
+      font-size: clamp(3rem, 5.5vw, 6.5rem);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.06;
+      text-wrap: balance;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--sand);
+    }
+    .hero-desc {
+      font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+      color: rgba(255,255,255,0.5);
+      max-width: 46ch;
+      line-height: 1.8;
+      margin-bottom: 2.75rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block;
+      font-size: clamp(0.72rem, 0.85vw, 0.85rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      background: var(--sand);
+      color: var(--navy);
+      padding: 0.9rem 2.25rem;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #c9ad9f; }
+    .btn-outline {
+      display: inline-block;
+      font-size: clamp(0.72rem, 0.85vw, 0.85rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 0.9rem 2.25rem;
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+    .hero-tags {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 2.25rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-tag {
+      font-size: clamp(0.62rem, 0.72vw, 0.75rem);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .tag-sep {
+      color: rgba(189,165,151,0.35);
+    }
+
+    /* ===== SECTION SHARED ===== */
+    section { padding: 5rem 2.5rem; }
+    .container { max-width: var(--max-w); margin: 0 auto; }
+    .s-eyebrow {
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+    .s-title {
+      font-family: var(--f-condensed);
+      font-size: clamp(1.85rem, 2.8vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .s-rule {
+      width: 36px;
+      height: 2px;
+      background: var(--sand);
+      margin: 1.5rem 0 3rem;
+    }
+
+    /* ===== SERVICIOS ===== */
+    #servicios { background: var(--bg-alt); }
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .srv-card {
+      background: var(--bg);
+      border-top: 2px solid var(--navy);
+      padding: 2.25rem 2rem 2.75rem;
+    }
+    .srv-area-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sand);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .srv-title {
+      font-family: var(--f-condensed);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+      line-height: 1.1;
+    }
+    .srv-rule {
+      width: 28px;
+      height: 1px;
+      background: var(--sand);
+      margin-bottom: 1.25rem;
+    }
+    .srv-desc {
+      font-size: 0.975rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.75rem;
+    }
+    .srv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      border-top: 1px solid rgba(189,165,151,0.3);
+      padding-top: 1.25rem;
+    }
+    .srv-list li {
+      font-size: 0.875rem;
+      color: var(--brown);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      line-height: 1.5;
+    }
+    .srv-list li::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--sand);
+      flex-shrink: 0;
+    }
+
+    /* ===== PROCESO (TARJETAS) ===== */
+    #proceso { background: var(--bg); }
+    .proceso-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .proceso-badge {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brown);
+      border: 1px solid var(--sand);
+      padding: 0.28rem 0.75rem;
+      border-radius: 1px;
+    }
+    .proceso-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .paso-card {
+      background: var(--bg-alt);
+      border-top: 2px solid var(--navy);
+      padding: 1.75rem 1.5rem 2rem;
+    }
+    .paso-num {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sand);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .paso-rule {
+      width: 24px;
+      height: 1px;
+      background: var(--sand);
+      margin-bottom: 1rem;
+    }
+    .paso-title {
+      font-family: var(--f-condensed);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .paso-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ===== NOSOTROS ===== */
+    #nosotros { background: var(--bg-alt); }
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .nosotros-body p {
+      font-size: 0.975rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+    .nosotros-body strong { color: var(--text); font-weight: 500; }
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .member-photo {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--bg);
+      margin-bottom: 0.9rem;
+    }
+    .member-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.5s ease;
+    }
+    .member:hover .member-photo img { transform: scale(1.03); }
+    .member-name {
+      font-family: var(--f-condensed);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+      line-height: 1.2;
+    }
+    .member-role {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 0.65rem;
+    }
+    .member-bio {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    /* ===== FAQ ===== */
+    #faq { background: var(--bg); }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .faq-card {
+      background: var(--bg-alt);
+      border-top: 2px solid var(--navy);
+      padding: 1.75rem 1.5rem 2rem;
+    }
+    .faq-q {
+      font-family: var(--f-condensed);
+      font-size: clamp(0.82rem, 1.1vw, 1.05rem);
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .faq-rule {
+      width: 24px;
+      height: 1px;
+      background: var(--sand);
+      margin-bottom: 1rem;
+    }
+    .faq-a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ===== CONTACTO ===== */
+    #contacto { background: var(--navy); }
+    #contacto .s-eyebrow { color: var(--sand); }
+    #contacto .s-title  { color: #fff; }
+    #contacto .s-rule   { background: var(--sand); }
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+    .contacto-copy {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+    .contact-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+    .contact-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sand);
+      min-width: 84px;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .contact-val {
+      font-size: 0.975rem;
+      color: rgba(255,255,255,0.72);
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #25D366;
+      color: #fff;
+      padding: 0.75rem 1.6rem;
+      border-radius: 2px;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .wa-btn:hover { opacity: 0.88; }
+    .wa-icon { width: 16px; height: 16px; fill: #fff; flex-shrink: 0; }
+    .mapa-wrap {
+      border-radius: 2px;
+      overflow: hidden;
+      height: 100%;
+      min-height: 340px;
+    }
+    .mapa-wrap iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #07152b;
+      padding: 1.75rem 2.5rem;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .footer-brand img {
+      height: 26px;
+      width: auto;
+    }
+    .footer-brand span,
+    .footer-copy {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      color: rgba(255,255,255,0.3);
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: var(--sand); }
+    .footer-social svg { width: 22px; height: 22px; }
+    .contact-social {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+    .contact-social-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+      transition: color 0.2s;
+      width: fit-content;
+    }
+    .contact-social-item:hover { color: var(--sand); }
+    .contact-social-item svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    /* ===== MOBILE NAV ===== */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: rgba(255,255,255,0.7);
+    }
+
+    /* ===== MOBILE DRAWER ===== */
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 250;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+    .nav-overlay.open { opacity: 1; visibility: visible; }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 88vw);
+      background: var(--navy);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-y: auto;
+    }
+    .nav-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 1.75rem 1.75rem;
+      border-bottom: 1px solid rgba(189,165,151,0.15);
+      flex-shrink: 0;
+    }
+    .drawer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .drawer-brand img { height: 38px; width: auto; }
+    .drawer-brand-name {
+      font-family: var(--f-condensed);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .drawer-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255,255,255,0.7);
+      padding: 0.25rem;
+      display: flex;
+      align-items: center;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+    .drawer-close:hover { color: #fff; }
+    .drawer-close svg { width: 24px; height: 24px; }
+
+    .drawer-nav {
+      list-style: none;
+      padding: 0.75rem 0;
+      flex: 1;
+    }
+    .drawer-nav li { border-bottom: 1px solid rgba(189,165,151,0.08); }
+    .drawer-nav a {
+      display: block;
+      padding: 1.2rem 1.75rem;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.85);
+      transition: color 0.2s;
+    }
+    .drawer-nav a:hover { color: #fff; }
+
+    .drawer-cta {
+      padding: 1.5rem 1.75rem 1rem;
+    }
+    .drawer-cta-btn {
+      display: block;
+      text-align: center;
+      background: var(--sand);
+      color: var(--navy);
+      padding: 1.1rem 1.5rem;
+      border-radius: 50px;
+      font-family: var(--f-condensed);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .drawer-cta-btn:hover { background: #c9ad9f; }
+
+    .drawer-footer {
+      padding: 1.25rem 1.75rem 2.5rem;
+      border-top: 1px solid rgba(189,165,151,0.15);
+      flex-shrink: 0;
+    }
+    .drawer-socials {
+      display: flex;
+      gap: 0.85rem;
+    }
+    .drawer-social {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      transition: background 0.2s, color 0.2s;
+    }
+    .drawer-social:hover { background: rgba(189,165,151,0.2); color: var(--sand); }
+    .drawer-social svg { width: 22px; height: 22px; }
+
+    /* ===== RESPONSIVE ===== */
+
+    /* Tablet ancho */
+    @media (max-width: 920px) {
+      .servicios-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .proceso-grid   { grid-template-columns: 1fr 1fr; }
+      .nosotros-grid  { grid-template-columns: 1fr; gap: 2.5rem; }
+      .faq-grid       { grid-template-columns: 1fr; gap: 1.25rem; }
+      .contacto-grid  { grid-template-columns: 1fr; gap: 2.5rem; }
+      .mapa-wrap      { min-height: 320px; height: 320px; }
+    }
+
+    /* Tablet chico — hero colapsa */
+    @media (max-width: 768px) {
+      #inicio { height: auto; min-height: 100svh; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-emblem {
+        border-right: none;
+        border-bottom: 1px solid rgba(189,165,151,0.14);
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 2rem 2rem 1.75rem;
+      }
+      .hero-emblem { flex-direction: column; gap: 0; }
+      .hero-logo-img { width: 90px; height: auto; margin-bottom: 0.75rem; flex-shrink: 0; }
+      .hero-firm {
+        display: block;
+        margin-bottom: 0;
+        font-size: 1.55rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        color: #fff;
+      }
+      .hero-emblem-rule,
+      .hero-emblem-areas { display: none; }
+      .hero-text { padding: 2rem 1.5rem 3rem; }
+    }
+
+    /* Móvil */
+    @media (max-width: 600px) {
+      html { font-size: 18px; }
+
+      section { padding: 3.5rem 1.25rem; }
+      nav { padding: 0 1.25rem; }
+
+      /* Nav móvil */
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      /* Eyebrows y etiquetas pequeñas */
+      .s-eyebrow, .paso-num, .srv-area-label { font-size: 0.75rem; }
+      .contact-label { font-size: 0.75rem; }
+      .hero-eyebrow { font-size: 0.8rem; }
+      .member-role, .member-name { font-size: 1rem; }
+      .member-bio { font-size: 0.9rem; }
+      .srv-list li { font-size: 0.95rem; }
+      .faq-a, .paso-desc, .srv-desc { font-size: 1rem; }
+
+      /* Hero */
+      .hero-text { padding: 2rem 1.25rem 3rem; }
+      .hero-title { font-size: clamp(2.4rem, 10vw, 3rem); }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-outline { text-align: center; }
+
+      /* Proceso */
+      .proceso-grid { grid-template-columns: 1fr; }
+
+      /* Nosotros */
+      .equipo-grid { grid-template-columns: 1fr 1fr; }
+
+      /* Contacto */
+      .mapa-wrap { min-height: 260px; height: 260px; }
+      .contacto-grid { gap: 2rem; }
+
+      /* FAQ */
+      .faq-q { font-size: 1rem; }
+
+      /* Footer */
+      .footer-inner {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+        text-align: center;
+      }
+      .footer-social { display: none; }
+      .footer-brand { justify-content: center; }
+      .footer-brand span { font-size: 0.85rem; }
+    }
+
+    /* Móvil chico */
+    @media (max-width: 440px) {
+      html { font-size: 17px; }
+      section { padding: 3rem 1.1rem; }
+      .equipo-grid { grid-template-columns: 1fr; }
+      .faq-grid { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-brand">
+        <img src="img/logo_completo_blanco.svg" alt="Despacho Cortez">
+        <span class="nav-brand-name">Despacho Cortez</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+        <li><a href="#contacto" class="nav-btn">Agendar consulta</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <img src="img/logo_completo_blanco.svg" alt="Despacho Cortez">
+        <span class="drawer-brand-name">Despacho Cortez</span>
+      </div>
+      <button class="drawer-close" id="navClose" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <ul class="drawer-nav">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#faq">Preguntas Frecuentes</a></li>
+    </ul>
+
+    <div class="drawer-cta">
+      <a href="#contacto" class="drawer-cta-btn">Agendar Consulta</a>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="drawer-socials">
+        <a href="https://www.facebook.com/share/1BHuVAgcwq/?mibextid=wwXIfr" target="_blank" rel="noopener" class="drawer-social" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.4024 21V14.0344H17.7347L18.0838 11.3265H15.4024V9.59765C15.4024 8.81364 15.62 8.27934 16.7443 8.27934L18.1783 8.27867V5.85676C17.9302 5.82382 17.0791 5.75006 16.0888 5.75006C14.0213 5.75006 12.606 7.01198 12.606 9.32952V11.3265H10.2677V14.0344H12.606V21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H15.4024Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/cortez_abogados_?igsh=cnIxY21ldW1xbG1w" target="_blank" rel="noopener" class="drawer-social" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://wa.me/52XXXXXXXXXX" class="drawer-social" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="tel:+5200000000000" class="drawer-social" aria-label="Teléfono">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.13 12.7a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- HERO -->
+  <section id="inicio">
+    <div class="hero-inner">
+
+      <!-- Emblema izquierdo -->
+      <div class="hero-emblem">
+        <svg class="hero-logo-img" xmlns="http://www.w3.org/2000/svg" viewBox="337 341 580 514" aria-label="Despacho Cortez">
+          <g transform="translate(0,1255) scale(0.1,-0.1)" fill="#ffffff" stroke="none">
+            <path d="M6180 8933 c-110 -7 -339 -36 -385 -48 -27 -7 -68 -16 -90 -20 -22
+-3 -58 -12 -80 -20 -22 -7 -85 -28 -139 -45 -55 -18 -111 -39 -125 -46 -14 -8
+-29 -14 -33 -14 -10 0 -184 -86 -233 -115 -22 -13 -47 -27 -55 -31 -33 -16
+-169 -110 -235 -163 -251 -199 -453 -445 -588 -716 -55 -110 -87 -183 -87
+-197 0 -8 -4 -18 -9 -23 -26 -29 -93 -288 -117 -450 -18 -125 -15 -440 5 -579
+46 -311 175 -639 358 -908 95 -141 148 -207 169 -213 12 -4 39 -1 60 5 67 21
+472 25 595 7 57 -9 131 -19 164 -23 33 -3 87 -12 120 -20 76 -17 108 -18 103
+-1 -2 6 -17 19 -34 27 -105 55 -307 211 -394 306 -150 163 -272 356 -344 544
+-51 134 -54 144 -75 235 -57 244 -55 550 4 775 63 241 134 391 283 597 84 116
+222 259 306 318 16 11 40 30 55 41 122 99 343 203 566 269 206 60 178 59 1193
+65 814 4 934 7 942 20 13 21 13 386 0 411 -10 19 -30 19 -933 17 -507 -1 -942
+-3 -967 -5z M8940 5575 c0 -24 -56 -130 -118 -225 -75 -113 -260 -299 -376
+-375 -239 -158 -490 -248 -784 -281 -154 -17 -162 -19 -162 -35 0 -9 39 -10
+157 -5 328 14 595 97 873 272 14 9 3 -5 -24 -30 -69 -66 -218 -156 -329 -200
+-220 -87 -352 -110 -637 -109 -275 0 -417 21 -715 109 -134 39 -541 191 -596
+223 -9 5 -54 24 -100 41 -46 18 -93 36 -104 41 -92 41 -493 158 -620 180 -27
+5 -88 17 -135 27 -124 25 -684 25 -780 0 -36 -9 -81 -20 -100 -23 -65 -12
+-225 -70 -320 -116 -50 -24 -237 -136 -257 -153 -7 -6 -62 -49 -122 -96 -103
+-80 -129 -106 -116 -118 3 -3 49 17 102 45 151 78 272 123 448 164 90 22 122
+24 330 24 198 -1 245 -4 340 -23 116 -24 255 -59 292 -73 12 -4 63 -22 115
+-40 51 -17 98 -35 103 -39 6 -4 42 -20 80 -35 39 -15 88 -36 110 -45 22 -10
+69 -30 105 -45 75 -31 148 -63 171 -75 9 -5 54 -23 100 -41 46 -18 89 -36 94
+-40 19 -13 138 -58 295 -111 187 -63 265 -85 449 -124 462 -97 972 -60 1363
+100 354 144 634 395 781 699 42 85 81 199 92 262 4 22 13 72 21 112 8 40 14
+95 14 123 0 43 -3 50 -20 50 -11 0 -20 -7 -20 -15z"/>
+          </g>
+        </svg>
+        <p class="hero-firm">Despacho&nbsp;&nbsp;Cortez</p>
+        <div class="hero-emblem-rule">
+          <span class="hero-emblem-line"></span>
+          <span class="hero-emblem-dot"></span>
+          <span class="hero-emblem-line"></span>
+        </div>
+        <div class="hero-emblem-areas">
+          <span class="hero-area">Derecho Corporativo</span>
+          <span class="hero-area">Propiedad Intelectual</span>
+          <span class="hero-area">Derecho Inmobiliario</span>
+        </div>
+      </div>
+
+      <!-- Texto derecho -->
+      <div class="hero-text">
+        <p class="hero-eyebrow">Despacho Jurídico · Baja California</p>
+        <h1 class="hero-title">Tu patrimonio,<br><em>nuestra prioridad.</em></h1>
+        <p class="hero-desc">Asesoría jurídica cercana, estratégica y personalizada en derecho corporativo, propiedad intelectual e inmobiliario.</p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn-primary">Agendar consulta</a>
+          <a href="#servicios" class="btn-outline">Conocer servicios</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <p class="s-eyebrow">Áreas de práctica</p>
+      <h2 class="s-title">Servicios</h2>
+      <div class="s-rule"></div>
+      <div class="servicios-grid">
+
+        <div class="srv-card">
+          <span class="srv-area-label">Área 01</span>
+          <h3 class="srv-title">Derecho Corporativo</h3>
+          <div class="srv-rule"></div>
+          <p class="srv-desc">Acompañamos a empresas y emprendedores en la creación, organización y fortalecimiento legal de sus negocios.</p>
+          <ul class="srv-list">
+            <li>Constitución de sociedades</li>
+            <li>Actas de asamblea</li>
+            <li>Poderes</li>
+            <li>Elaboración y revisión de contratos</li>
+            <li>Asesoría corporativa</li>
+          </ul>
+        </div>
+
+        <div class="srv-card">
+          <span class="srv-area-label">Área 02</span>
+          <h3 class="srv-title">Propiedad Intelectual</h3>
+          <div class="srv-rule"></div>
+          <p class="srv-desc">Protegemos los activos intangibles que distinguen tu negocio para brindarte mayor seguridad jurídica.</p>
+          <ul class="srv-list">
+            <li>Registro de marcas</li>
+            <li>Búsqueda de antecedentes</li>
+            <li>Dictámenes de viabilidad</li>
+            <li>Contestación de requerimientos</li>
+            <li>Renovaciones</li>
+          </ul>
+        </div>
+
+        <div class="srv-card">
+          <span class="srv-area-label">Área 03</span>
+          <h3 class="srv-title">Derecho Inmobiliario</h3>
+          <div class="srv-rule"></div>
+          <p class="srv-desc">Brindamos asesoría legal para proteger tu patrimonio en operaciones relacionadas con bienes inmuebles.</p>
+          <ul class="srv-list">
+            <li>Compraventa de inmuebles</li>
+            <li>Donaciones</li>
+            <li>Contratos</li>
+            <li>Regularización de propiedades</li>
+            <li>Asesoría patrimonial</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso">
+    <div class="container">
+      <p class="s-eyebrow">Nuestro proceso</p>
+      <h2 class="s-title">¿Cómo trabajamos?</h2>
+      <div class="s-rule"></div>
+      <div class="proceso-grid">
+
+        <div class="paso-card">
+          <span class="paso-num">Paso 01</span>
+          <h3 class="paso-title">Agenda tu consulta</h3>
+          <div class="paso-rule"></div>
+          <p class="paso-desc">Escuchamos tu situación, resolvemos tus dudas iniciales y conocemos las necesidades de tu asunto.</p>
+        </div>
+
+        <div class="paso-card">
+          <span class="paso-num">Paso 02</span>
+          <h3 class="paso-title">Analizamos tu asunto</h3>
+          <div class="paso-rule"></div>
+          <p class="paso-desc">Estudiamos la información y diseñamos la estrategia jurídica más adecuada para proteger tus intereses.</p>
+        </div>
+
+        <div class="paso-card">
+          <span class="paso-num">Paso 03</span>
+          <h3 class="paso-title">Ejecutamos el procedimiento</h3>
+          <div class="paso-rule"></div>
+          <p class="paso-desc">Nos encargamos del trámite o gestión legal correspondiente, manteniéndote informado durante todo el proceso.</p>
+        </div>
+
+        <div class="paso-card">
+          <span class="paso-num">Paso 04</span>
+          <h3 class="paso-title">Te acompañamos hasta la conclusión</h3>
+          <div class="paso-rule"></div>
+          <p class="paso-desc">Damos seguimiento puntual y permanecemos contigo hasta la resolución de tu asunto.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros">
+    <div class="container">
+      <div class="nosotros-grid">
+
+        <!-- Columna izquierda: título + texto -->
+        <div class="nosotros-left">
+          <p class="s-eyebrow">El despacho</p>
+          <h2 class="s-title">Sobre Nosotros</h2>
+          <div class="s-rule"></div>
+          <div class="nosotros-body">
+            <p>Creemos que cada asunto representa una decisión importante. Por ello, ofrecemos un servicio cercano, estratégico y personalizado, orientado a brindar soluciones claras y acompañar a nuestros clientes en cada etapa de su proceso.</p>
+            <p><strong>Nuestra práctica se enfoca en tres áreas que forman parte del crecimiento y la protección de las personas y sus negocios:</strong> el derecho corporativo, la propiedad intelectual y el derecho inmobiliario.</p>
+            <p>Trabajamos con compromiso, preparación y atención a los detalles, porque entendemos que detrás de cada consulta existe un proyecto, un patrimonio o una meta que merece ser protegida.</p>
+          </div>
+        </div>
+
+        <!-- Columna derecha: fotos -->
+        <div class="equipo-grid">
+          <div class="member">
+            <div class="member-photo">
+              <img src="img/Lic_David.jpeg" alt="Lic. Cortez Galindo L. David">
+            </div>
+            <p class="member-name">Lic. Cortez Galindo<br>L. David</p>
+            <p class="member-role">Abogado · Corporativo</p>
+            <p class="member-bio">Amplia experiencia en el ejercicio profesional con responsabilidad, cercanía y enfoque práctico para la solución de conflictos.</p>
+          </div>
+          <div class="member">
+            <div class="member-photo">
+              <img src="img/Lic_Eliza.jpeg" alt="Lic. Cortez Sandoval Eliza C.">
+            </div>
+            <p class="member-name">Lic. Cortez Sandoval<br>Eliza C.</p>
+            <p class="member-role">Abogada · Prop. Intelectual</p>
+            <p class="member-bio">Especializada en propiedad intelectual, acompaña a emprendedores y empresas en la protección legal de sus marcas.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <p class="s-eyebrow">Dudas frecuentes</p>
+      <h2 class="s-title">Preguntas Frecuentes</h2>
+      <div class="s-rule"></div>
+      <div class="faq-grid">
+
+        <div class="faq-card">
+          <h3 class="faq-q">¿Cómo puedo agendar una consulta?</h3>
+          <div class="faq-rule"></div>
+          <p class="faq-a">Puedes comunicarte con nosotros por WhatsApp, teléfono o mediante el formulario de contacto disponible en esta página.</p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-q">¿Atienden únicamente en Baja California?</h3>
+          <div class="faq-rule"></div>
+          <p class="faq-a">Ofrecemos atención presencial y, en los asuntos que lo permiten, también brindamos asesoría a distancia.</p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-q">¿Cómo sé cuál servicio necesito?</h3>
+          <div class="faq-rule"></div>
+          <p class="faq-a">Durante la consulta analizaremos tu situación y te orientaremos sobre la alternativa jurídica más conveniente.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="contacto-grid">
+
+        <div>
+          <p class="s-eyebrow">Estamos para ti</p>
+          <h2 class="s-title">Contacto</h2>
+          <div class="s-rule"></div>
+          <p class="contacto-copy">¿Tienes un asunto legal? Contáctanos y con gusto te orientaremos desde la primera consulta.</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <span class="contact-label">Teléfono</span>
+              <span class="contact-val">+52 (000) 000-0000</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Correo</span>
+              <span class="contact-val">contacto@despachocortez.com</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Ubicación</span>
+              <span class="contact-val">Baja California, México</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Horario</span>
+              <span class="contact-val">Lun – Vie, 9:00 – 18:00</span>
+            </div>
+          </div>
+          <div class="contact-social">
+            <a href="https://www.facebook.com/share/1BHuVAgcwq/?mibextid=wwXIfr" target="_blank" rel="noopener" class="contact-social-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.4024 21V14.0344H17.7347L18.0838 11.3265H15.4024V9.59765C15.4024 8.81364 15.62 8.27934 16.7443 8.27934L18.1783 8.27867V5.85676C17.9302 5.82382 17.0791 5.75006 16.0888 5.75006C14.0213 5.75006 12.606 7.01198 12.606 9.32952V11.3265H10.2677V14.0344H12.606V21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H15.4024Z"/></svg>
+              <span>Despacho Cortez</span>
+            </a>
+            <a href="https://www.instagram.com/cortez_abogados_?igsh=cnIxY21ldW1xbG1w" target="_blank" rel="noopener" class="contact-social-item">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>@cortez_abogados_</span>
+            </a>
+          </div>
+          <a href="https://wa.me/52XXXXXXXXXX" class="wa-btn">
+            <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Escribir por WhatsApp
+          </a>
+        </div>
+
+        <div class="mapa-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3388.7995222954555!2d-116.60651929999999!3d31.85767019999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d88d8a41716343%3A0x97c9b673eb166910!2sFloreria%20Monarca!5e0!3m2!1ses-419!2smx!4v1784874771469!5m2!1ses-419!2smx"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Ubicación Despacho Cortez">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="img/logo_completo_blanco.svg" alt="Despacho Cortez">
+        <span>Despacho Cortez &trade; &copy; 2026</span>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/share/1BHuVAgcwq/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.4024 21V14.0344H17.7347L18.0838 11.3265H15.4024V9.59765C15.4024 8.81364 15.62 8.27934 16.7443 8.27934L18.1783 8.27867V5.85676C17.9302 5.82382 17.0791 5.75006 16.0888 5.75006C14.0213 5.75006 12.606 7.01198 12.606 9.32952V11.3265H10.2677V14.0344H12.606V21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H15.4024Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/cortez_abogados_?igsh=cnIxY21ldW1xbG1w" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+        <span class="footer-copy">Baja California, México</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle  = document.getElementById('navToggle');
+    const drawer  = document.getElementById('navDrawer');
+    const overlay = document.getElementById('navOverlay');
+    const closeBtn = document.getElementById('navClose');
+
+    let scrollPos = 0;
+    function openDrawer() {
+      scrollPos = window.scrollY;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollPos}px`;
+      document.body.style.width = '100%';
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      window.scrollTo(0, scrollPos);
+    }
+
+    toggle.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    overlay.addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+    const navEl = document.querySelector('nav');
+    function syncNav() {
+      navEl.classList.toggle('nav--top', window.scrollY < 10);
+    }
+    window.addEventListener('scroll', syncNav, { passive: true });
+    syncNav();
+  </script>
+
+</body>
+</html>
